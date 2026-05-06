@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Airline Delay Intelligence</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="topbar glass-strip">
+        <div class="brand-mark" id="brand-mark"></div>
+        <div class="topbar-actions">
+          <button class="chip-button" type="button" id="lang-toggle"></button>
+          <button class="chip-button" type="button" id="theme-toggle"></button>
+        </div>
+      </div>
+
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow" id="hero-eyebrow"></p>
+          <h1 id="hero-title"></h1>
+          <p class="hero-text" id="hero-description"></p>
+          <div class="hero-actions">
+            <a href="#predictor" class="button primary" id="hero-primary-action"></a>
+            <a href="#insights" class="button ghost" id="hero-secondary-action"></a>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <div class="hero-panel-top">
+            <span id="snapshot-label"></span>
+            <span id="generated-at">Loading...</span>
+          </div>
+          <div class="stat-grid" id="hero-stats"></div>
+        </div>
+      </header>
+
+      <main>
+        <section class="section" id="overview">
+          <div class="section-heading">
+            <p class="eyebrow" id="overview-eyebrow"></p>
+            <h2 id="overview-title"></h2>
+          </div>
+          <div class="overview-grid">
+            <article class="glass-card">
+              <h3 id="overview-card-idea-title"></h3>
+              <p id="project-subtitle"></p>
+            </article>
+            <article class="glass-card">
+              <h3 id="overview-card-goal-title"></h3>
+              <p id="overview-goal-text"></p>
+            </article>
+            <article class="glass-card">
+              <h3 id="overview-card-model-title"></h3>
+              <p id="model-name"></p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="metrics">
+          <div class="section-heading">
+            <p class="eyebrow" id="metrics-eyebrow"></p>
+            <h2 id="metrics-title"></h2>
+          </div>
+          <div class="metric-grid" id="metric-cards"></div>
+          <div class="glass-card wide-card">
+            <div class="card-title-row">
+              <h3 id="training-title"></h3>
+              <span class="badge" id="training-badge"></span>
+            </div>
+            <div id="training-history" class="history-grid"></div>
+          </div>
+        </section>
+
+        <section class="section" id="insights">
+          <div class="section-heading">
+            <p class="eyebrow" id="insights-eyebrow"></p>
+            <h2 id="insights-title"></h2>
+          </div>
+          <div class="insights-grid">
+            <article class="glass-card chart-card">
+              <div class="card-title-row">
+                <h3 id="chart-class-title"></h3>
+                <span class="badge" id="chart-class-badge"></span>
+              </div>
+              <div id="chart-class" class="chart-root"></div>
+            </article>
+            <article class="glass-card chart-card">
+              <div class="card-title-row">
+                <h3 id="chart-day-title"></h3>
+                <span class="badge" id="chart-day-badge"></span>
+              </div>
+              <div id="chart-day" class="chart-root"></div>
+            </article>
+            <article class="glass-card chart-card">
+              <div class="card-title-row">
+                <h3 id="chart-airline-title"></h3>
+                <span class="badge" id="chart-airline-badge"></span>
+              </div>
+              <div id="chart-airline" class="chart-root"></div>
+            </article>
+            <article class="glass-card chart-card">
+              <div class="card-title-row">
+                <h3 id="chart-time-title"></h3>
+                <span class="badge" id="chart-time-badge"></span>
+              </div>
+              <div id="chart-time" class="chart-root"></div>
+            </article>
+            <article class="glass-card chart-card">
+              <div class="card-title-row">
+                <h3 id="chart-origin-title"></h3>
+                <span class="badge" id="chart-origin-badge"></span>
+              </div>
+              <div id="chart-origin" class="chart-root"></div>
+            </article>
+            <article class="glass-card chart-card">
+              <div class="card-title-row">
+                <h3 id="chart-route-title"></h3>
+                <span class="badge" id="chart-route-badge"></span>
+              </div>
+              <div id="chart-route" class="chart-root"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="predictor">
+          <div class="section-heading">
+            <p class="eyebrow" id="predictor-eyebrow"></p>
+            <h2 id="predictor-title"></h2>
+          </div>
+          <div class="predictor-layout">
+            <form id="prediction-form" class="glass-card form-card">
+              <div class="form-grid">
+                <label>
+                  <span id="label-flight"></span>
+                  <input type="number" name="Flight" min="1" value="2313" required />
+                </label>
+                <label>
+                  <span id="label-time"></span>
+                  <input type="number" name="Time" min="0" max="1439" value="900" required />
+                </label>
+                <label>
+                  <span id="label-length"></span>
+                  <input type="number" name="Length" min="1" value="140" required />
+                </label>
+                <label>
+                  <span id="label-airline"></span>
+                  <select name="Airline" id="airline-select" required></select>
+                </label>
+                <label>
+                  <span id="label-origin"></span>
+                  <select name="AirportFrom" id="origin-select" required></select>
+                </label>
+                <label>
+                  <span id="label-destination"></span>
+                  <select name="AirportTo" id="destination-select" required></select>
+                </label>
+                <label>
+                  <span id="label-day"></span>
+                  <select name="DayOfWeek" id="day-select" required></select>
+                </label>
+              </div>
+              <button type="submit" class="button primary full" id="prediction-submit"></button>
+            </form>
+
+            <aside class="glass-card result-card" id="prediction-result">
+              <div class="result-placeholder">
+                <h3 id="result-placeholder-title"></h3>
+                <p id="result-placeholder-text"></p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="section" id="explainability">
+          <div class="section-heading">
+            <p class="eyebrow" id="explainability-eyebrow"></p>
+            <h2 id="explainability-title"></h2>
+          </div>
+          <div class="overview-grid">
+            <article class="glass-card">
+              <h3 id="weights-title"></h3>
+              <div id="feature-weights" class="weight-list"></div>
+            </article>
+            <article class="glass-card">
+              <h3 id="highlights-title"></h3>
+              <ul id="highlights-list" class="highlight-list"></ul>
+            </article>
+            <article class="glass-card">
+              <h3 id="examples-title"></h3>
+              <div id="examples-list" class="example-list"></div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

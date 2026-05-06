@@ -1,0 +1,23 @@
+{
+  "project": {
+    "title": "Advanced Airline Delay Predictor",
+    "generated_at_utc": "2026-04-21T10:37:43.971339+00:00"
+  },
+  "metrics": {
+    "accuracy_pct": 64.67,
+    "precision_pct": 65.11,
+    "recall_pct": 44.35,
+    "f1_score_pct": 52.76,
+    "accuracy": 0.6467189320119077,
+    "log_loss": 0.8981
+  },
+  "model": {
+    "name": "Route-Aware Bayesian Delay Classifier",
+    "threshold": 0.63
+  },
+  "highlights": [
+    "Removed row-order leakage so live predictions are driven by actual flight attributes instead of dataset position.",
+    "Added route, airline, schedule, and flight-length signals with explicit weights for more stable predictions.",
+    "Tuned the decision threshold on a held-out calibration split and reached 64.67% test accuracy."
+  ]
+}
